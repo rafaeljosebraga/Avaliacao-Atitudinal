@@ -140,18 +140,6 @@ export interface EarlyAlert {
   createdAt: string;
 }
 
-export interface StrengtheningAction {
-  id: string;
-  title: string;
-  targetAudience: string;
-  responsible: string;
-  status: string;
-  startDate: string;
-  reviewDate: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
 export interface Conversation {
   id: string;
   category: string;
@@ -165,6 +153,17 @@ export interface Message {
   content: string;
   read: boolean;
   sentAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PedagogicalIntervention {
+  id: string;
+  studentId: string;
+  coordinatorId: string;
+  title: string;
+  actionDate: string;
+  contextAndReason: string;
   createdAt: string;
   updatedAt: string;
 }
