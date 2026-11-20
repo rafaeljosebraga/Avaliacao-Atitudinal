@@ -950,6 +950,13 @@
       padding-bottom: 0;
     }
 
+    .action-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
     .action-title {
       font-size: 14px;
       font-weight: 600;
@@ -1004,6 +1011,33 @@
       font-size: 11px;
       color: #60758b;
       font-weight: 500;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .panel-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2563eb;
+      text-decoration: none;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .panel-link:hover {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    .panel-link svg {
+      transition: transform 0.15s ease;
+    }
+
+    .panel-link:hover svg {
+      transform: translateX(2px);
     }
   
     .user-profile-button {
@@ -1555,7 +1589,7 @@
           </div>
         </section>
 
-        <section class="dashboard-row" aria-label="Distribuição das Percepções e Ações">
+        <section class="dashboard-row" aria-label="Distribuição das Percepções e Histórico de Intervenções">
 
           <div class="panel-card">
             <div class="panel-header-row" style="margin-bottom: 12px;">
@@ -1637,37 +1671,41 @@
           <div class="panel-card">
             <div class="panel-header-row">
               <div class="panel-title-group">
-                <h2 class="panel-title">Ações de fortalecimento</h2>
+                <h2 class="panel-title">Histórico de Intervenções Pedagógicas</h2>
+                <span class="panel-subtitle">Registro de ações, mediações e acompanhamentos</span>
               </div>
+              <a href="historico-intervencoes-pedagogicas.html" class="panel-link">
+                <span>Ver mais</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.334 8h9.332M8.666 4l4 4-4 4"/>
+                </svg>
+              </a>
             </div>
 
             <div class="actions-list">
 
               <div class="action-item">
-                <span class="action-title">Rodas de diálogo por turma</span>
-                <span class="action-meta">7º ano · Responsável: orientação</span>
-                <div class="action-footer-row">
-                  <span class="action-badge blue">EM ANDAMENTO</span>
+                <div class="action-header-row">
+                  <span class="action-title">Rodas de diálogo e acolhimento</span>
                   <span class="action-due">Revisão: 04 nov.</span>
                 </div>
+                <span class="action-meta">7º ano B · Responsável: Orientação pedagógica</span>
               </div>
 
               <div class="action-item">
-                <span class="action-title">Acordos de convivência</span>
-                <span class="action-meta">6º e 7º anos · Coordenação</span>
-                <div class="action-footer-row">
-                  <span class="action-badge amber">PLANEJADA</span>
+                <div class="action-header-row">
+                  <span class="action-title">Pactuação de acordos de convivência</span>
                   <span class="action-due">Início: 29 out.</span>
                 </div>
+                <span class="action-meta">6º e 7º anos · Coordenação de curso</span>
               </div>
 
               <div class="action-item">
-                <span class="action-title">Escuta sobre pertencimento</span>
-                <span class="action-meta">Todas as turmas · Orientação</span>
-                <div class="action-footer-row">
-                  <span class="action-badge teal">EM AVALIAÇÃO</span>
-                  <span class="action-due">Revisão: 12 nov.</span>
+                <div class="action-header-row">
+                  <span class="action-title">Mediação sobre pertencimento e respeito</span>
+                  <span class="action-due">Registrado: 18 out.</span>
                 </div>
+                <span class="action-meta">Todas as turmas · Núcleo pedagógico</span>
               </div>
             </div>
           </div>

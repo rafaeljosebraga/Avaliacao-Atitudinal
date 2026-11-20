@@ -654,6 +654,13 @@
       gap: 4px;
     }
 
+    .action-item-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .action-item-title {
       font-size: 13px;
       font-weight: 700;
@@ -665,42 +672,35 @@
       color: var(--color-text-muted);
     }
 
-    .action-item-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 4px;
-    }
-
-    .badge-status {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2.5px 8px;
-      border-radius: var(--radius-sm);
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      text-transform: uppercase;
-    }
-
-    .badge-status.blue {
-      background-color: var(--color-primary-light);
-      color: var(--color-primary);
-    }
-
-    .badge-status.amber {
-      background-color: var(--color-warning-light);
-      color: var(--color-warning);
-    }
-
-    .badge-status.teal {
-      background-color: var(--color-teal-light);
-      color: var(--color-teal);
-    }
-
     .action-item-date {
       font-size: 11px;
       color: var(--color-text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .link-ver-mais-container {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+      padding-top: 6px;
+    }
+
+    .card-link-action {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-link-action:hover {
+      text-decoration: underline;
     }
 
     .card-divider {
@@ -1253,43 +1253,51 @@
         </div>
       </section>
 
-      <section class="mobile-card" aria-label="Ações de fortalecimento">
-        <div class="card-title-group">
-          <h2 class="card-title">Ações de fortalecimento</h2>
-          <p class="card-subtitle">Acompanhe iniciativas para melhorar o clima escolar.</p>
+      <section class="mobile-card" aria-label="Histórico de Intervenções Pedagógicas">
+        <div class="card-title-group" style="margin-bottom: 14px;">
+          <h2 class="card-title" style="line-height: 1.3;">Histórico de Intervenções Pedagógicas</h2>
         </div>
 
         <div class="actions-list">
           <div class="action-card-item">
-            <h3 class="action-item-title">Rodas de diálogo por turma</h3>
-            <p class="action-item-meta">7º ano · Responsável: orientação</p>
-            <div class="action-item-footer">
-              <span class="badge-status blue">EM ANDAMENTO</span>
+            <div class="action-item-header">
+              <h3 class="action-item-title">Rodas de diálogo e acolhimento</h3>
               <span class="action-item-date">Revisão: 04 nov.</span>
             </div>
+            <p class="action-item-meta">7º ano B · Responsável: Orientação pedagógica</p>
           </div>
 
           <hr class="card-divider" />
 
           <div class="action-card-item">
-            <h3 class="action-item-title">Acordos de convivência</h3>
-            <p class="action-item-meta">6º e 7º anos · Coordenação</p>
-            <div class="action-item-footer">
-              <span class="badge-status amber">PLANEJADA</span>
+            <div class="action-item-header">
+              <h3 class="action-item-title">Pactuação de acordos de convivência</h3>
               <span class="action-item-date">Início: 29 out.</span>
             </div>
+            <p class="action-item-meta">6º e 7º anos · Coordenação de curso</p>
           </div>
 
           <hr class="card-divider" />
 
           <div class="action-card-item">
-            <h3 class="action-item-title">Escuta sobre pertencimento</h3>
-            <p class="action-item-meta">Todas as turmas · Orientação</p>
-            <div class="action-item-footer">
-              <span class="badge-status teal">EM AVALIAÇÃO</span>
-              <span class="action-item-date">Revisão: 12 nov.</span>
+            <div class="action-item-header">
+              <h3 class="action-item-title">Mediação sobre pertencimento e respeito</h3>
+              <span class="action-item-date">Registrado: 18 out.</span>
             </div>
+            <p class="action-item-meta">Todas as turmas · Núcleo pedagógico</p>
           </div>
+        </div>
+
+        <hr class="card-divider" />
+
+        <div class="link-ver-mais-container">
+          <a href="historico-intervencoes-pedagogicas.html" class="card-link-action">
+            <span>Ver mais</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
         </div>
       </section>
 
