@@ -95,6 +95,9 @@ export type Observation = {
 export type FormativeReport = {
   id: string;
   studentId: string;
+  teacherId: string;
+  periodId: string;
+  dimensionId: string;
   addressedPoint: string;
   feedbackText: string;
   resultingAverage: number;
@@ -134,6 +137,7 @@ export type SelfAssessmentResponse = {
   id: string;
   selfAssessmentId: string;
   studentId: string;
+  dimensionId: string;
   scale: number;
   reflection: string;
   finalized: boolean;
@@ -161,6 +165,7 @@ export type Conversation = {
 export type Message = {
   id: string;
   conversationId: string;
+  senderId: string;
   content: string;
   read: boolean;
   sentAt: string;
