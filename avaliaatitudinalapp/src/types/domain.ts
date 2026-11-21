@@ -81,6 +81,8 @@ export type Observation = {
   id: string;
   teacherId: string;
   studentId: string;
+  dimensionId: string;
+  periodId: string;
   type: ObservationType;
   description: string;
   context: string;
