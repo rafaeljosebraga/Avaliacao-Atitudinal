@@ -53,6 +53,7 @@ export type AttitudinalDimension = {
   description: string;
   active: boolean;
   createdAt: string;
+  updatedAt: string;
 };
 
 export type AttitudinalAssessment = {
@@ -75,6 +76,7 @@ export type AssessmentPeriod = {
   startDate: string;
   endDate: string;
   createdAt: string;
+  updatedAt: string;
 };
 
 export type Observation = {
@@ -113,6 +115,7 @@ export type Coordinator = {
   institutionalEmail: string;
   role: string;
   createdAt: string;
+  updatedAt: string;
 };
 
 export type Guardian = {
@@ -121,6 +124,7 @@ export type Guardian = {
   institutionalEmail: string;
   kinship: string;
   createdAt: string;
+  updatedAt: string;
 };
 
 export type SelfAssessment = {
@@ -170,7 +174,6 @@ export type Message = {
   read: boolean;
   sentAt: string;
   createdAt: string;
-  updatedAt: string;
 };
 
 export type PedagogicalIntervention = {
