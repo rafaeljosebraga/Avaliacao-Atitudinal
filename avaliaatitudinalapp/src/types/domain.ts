@@ -1,24 +1,33 @@
-export type ActionResult<T> = {
-  success: boolean;
-  data?: T;
-  error?: string;
-};
+export type ActionResult<T> =
+  | { ok: true; data: T }
+  | {
+      ok: false;
+      error: {
+        code: string;
+        message: string;
+        fields?: Record<string, string[]>;
+      };
+    };
 
 export type StudentStatus = 'active' | 'inactive' | 'transferred';
 export type StudentFollowUpStatus = 'stable' | 'in_progress' | 'attention' | 'critical';
 export type ClassSegment = 'elementary_1' | 'elementary_2' | 'high_school';
 export type AttitudinalAssessmentStatus = 'draft' | 'published' | 'finalized';
+export type EarlyAlertLevel = 'low' | 'attention' | 'critical';
+export type FormativeReportStatus = 'draft' | 'sent' | 'reviewed';
+export type SelfAssessmentStatus = 'draft' | 'active' | 'closed';
+export type ObservationType = 'positive' | 'attention' | 'neutral';
 
-export interface Class {
+export type Class = {
   id: string;
   name: string;
   schoolYear: number;
   segment: ClassSegment;
   createdAt: string;
   updatedAt: string;
-}
+};
 
-export interface Student {
+export type Student = {
   id: string;
   classId: string;
   name: string;
@@ -27,26 +36,26 @@ export interface Student {
   followUpStatus: StudentFollowUpStatus;
   createdAt: string;
   updatedAt: string;
-}
+};
 
-export interface Teacher {
+export type Teacher = {
   id: string;
   name: string;
   institutionalEmail: string;
   discipline: string;
   createdAt: string;
   updatedAt: string;
-}
+};
 
-export interface AttitudinalDimension {
+export type AttitudinalDimension = {
   id: string;
   name: string;
   description: string;
   active: boolean;
   createdAt: string;
-}
+};
 
-export interface AttitudinalAssessment {
+export type AttitudinalAssessment = {
   id: string;
   teacherId: string;
   studentId: string;
@@ -57,69 +66,69 @@ export interface AttitudinalAssessment {
   observation: string;
   createdAt: string;
   updatedAt: string;
-}
+};
 
-export interface AssessmentPeriod {
+export type AssessmentPeriod = {
   id: string;
   year: number;
   term: number;
   startDate: string;
   endDate: string;
   createdAt: string;
-}
+};
 
-export interface Observation {
+export type Observation = {
   id: string;
   teacherId: string;
   studentId: string;
-  type: string;
+  type: ObservationType;
   description: string;
   context: string;
   pedagogicalJustification: string;
   registrationDate: string;
   createdAt: string;
   updatedAt: string;
-}
+};
 
-export interface FormativeReport {
+export type FormativeReport = {
   id: string;
   studentId: string;
   addressedPoint: string;
   feedbackText: string;
   resultingAverage: number;
-  status: string;
+  status: FormativeReportStatus;
   sendDate: string;
   createdAt: string;
   updatedAt: string;
-}
+};
 
-export interface Coordinator {
+export type Coordinator = {
   id: string;
   name: string;
   institutionalEmail: string;
   role: string;
   createdAt: string;
-}
+};
 
-export interface Guardian {
+export type Guardian = {
   id: string;
   name: string;
   institutionalEmail: string;
   kinship: string;
   createdAt: string;
-}
+};
 
-export interface SelfAssessment {
+export type SelfAssessment = {
   id: string;
   title: string;
   description: string;
   responseDeadline: string;
-  status: string;
+  status: SelfAssessmentStatus;
   createdAt: string;
   updatedAt: string;
-}
+};
 
-export interface SelfAssessmentResponse {
+export type SelfAssessmentResponse = {
   id: string;
   selfAssessmentId: string;
   studentId: string;
@@ -128,26 +137,26 @@ export interface SelfAssessmentResponse {
   finalized: boolean;
   responseDate: string;
   createdAt: string;
-}
+};
 
-export interface EarlyAlert {
+export type EarlyAlert = {
   id: string;
   studentId: string;
   detectedSignal: string;
   indicatorsCount: number;
-  level: string;
+  level: EarlyAlertLevel;
   detectionDate: string;
   createdAt: string;
-}
+};
 
-export interface Conversation {
+export type Conversation = {
   id: string;
   category: string;
   lastUpdate: string;
   createdAt: string;
-}
+};
 
-export interface Message {
+export type Message = {
   id: string;
   conversationId: string;
   content: string;
@@ -155,9 +164,9 @@ export interface Message {
   sentAt: string;
   createdAt: string;
   updatedAt: string;
-}
+};
 
-export interface PedagogicalIntervention {
+export type PedagogicalIntervention = {
   id: string;
   studentId: string;
   coordinatorId: string;
@@ -166,4 +175,4 @@ export interface PedagogicalIntervention {
   contextAndReason: string;
   createdAt: string;
   updatedAt: string;
-}
+};
