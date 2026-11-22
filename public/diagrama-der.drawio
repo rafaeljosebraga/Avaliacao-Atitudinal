@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="der-postgresql-avaliacao-atitudinal" name="DER - PostgreSQL">
-        <mxGraphModel dx="547" dy="457" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#FFFFFF" math="0" shadow="0">
+        <mxGraphModel dx="1223" dy="791" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#FFFFFF" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -3759,83 +3759,6 @@
                         </mxGeometry>
                     </mxCell>
                 </UserObject>
-                <UserObject label="&lt;b&gt;Legenda — DER PostgreSQL (Artefato 2)&lt;/b&gt;" id="legenda_pg">
-                    <mxCell parent="1" style="shape=table;startSize=44;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontSize=16;fontStyle=1;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;strokeWidth=2;align=center;resizeLast=1;html=1;rounded=0;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#28253D;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
-                        <mxGeometry height="284" width="620" x="26" y="60" as="geometry"/>
-                    </mxCell>
-                </UserObject>
-                <mxCell id="legenda_pg_r0" parent="legenda_pg" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1">
-                    <mxGeometry height="30" width="620" y="44" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r0_c1" parent="legenda_pg_r0" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontStyle=1;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="PK / FK" vertex="1">
-                    <mxGeometry height="30" width="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r0_c2" parent="legenda_pg_r0" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="Chave Primaria (UUID) / Chave Estrangeira" vertex="1">
-                    <mxGeometry height="30" width="480" x="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r1" parent="legenda_pg" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1">
-                    <mxGeometry height="30" width="620" y="74" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r1_c1" parent="legenda_pg_r1" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontStyle=1;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="UK / UQ" vertex="1">
-                    <mxGeometry height="30" width="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r1_c2" parent="legenda_pg_r1" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="Restricao UNIQUE (valor unico ou composto)" vertex="1">
-                    <mxGeometry height="30" width="480" x="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r2" parent="legenda_pg" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1">
-                    <mxGeometry height="30" width="620" y="104" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r2_c1" parent="legenda_pg_r2" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontStyle=1;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="CK(...)" vertex="1">
-                    <mxGeometry height="30" width="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r2_c2" parent="legenda_pg_r2" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="Restricao CHECK (valores validos / faixas)" vertex="1">
-                    <mxGeometry height="30" width="480" x="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r3" parent="legenda_pg" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1">
-                    <mxGeometry height="30" width="620" y="134" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r3_c1" parent="legenda_pg_r3" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontStyle=1;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="IDX" vertex="1">
-                    <mxGeometry height="30" width="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r3_c2" parent="legenda_pg_r3" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="Indice em coluna de consulta frequente" vertex="1">
-                    <mxGeometry height="30" width="480" x="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r4" parent="legenda_pg" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1">
-                    <mxGeometry height="30" width="620" y="164" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r4_c1" parent="legenda_pg_r4" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontStyle=1;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="CASCADE" vertex="1">
-                    <mxGeometry height="30" width="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r4_c2" parent="legenda_pg_r4" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="ON DELETE CASCADE na FK de composicao / N:N" vertex="1">
-                    <mxGeometry height="30" width="480" x="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r5" parent="legenda_pg" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1">
-                    <mxGeometry height="30" width="620" y="194" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r5_c1" parent="legenda_pg_r5" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontStyle=1;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="created_at" vertex="1">
-                    <mxGeometry height="30" width="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r5_c2" parent="legenda_pg_r5" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="TIMESTAMPTZ NOT NULL DEFAULT now()" vertex="1">
-                    <mxGeometry height="30" width="480" x="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r6" parent="legenda_pg" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1">
-                    <mxGeometry height="30" width="620" y="224" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r6_c1" parent="legenda_pg_r6" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontStyle=1;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="updated_at" vertex="1">
-                    <mxGeometry height="30" width="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r6_c2" parent="legenda_pg_r6" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="TIMESTAMPTZ (apenas tabelas mutaveis)" vertex="1">
-                    <mxGeometry height="30" width="480" x="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r7" parent="legenda_pg" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1">
-                    <mxGeometry height="30" width="620" y="254" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r7_c1" parent="legenda_pg_r7" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontStyle=1;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="Notas / Medias" vertex="1">
-                    <mxGeometry height="30" width="140" as="geometry"/>
-                </mxCell>
-                <mxCell id="legenda_pg_r7_c2" parent="legenda_pg_r7" style="shape=partialRectangle;connectable=0;fillColor=none;strokeColor=#475569;strokeWidth=1;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;top=1;left=1;bottom=1;right=1;align=left;spacingLeft=8;spacingRight=8;overflow=hidden;fontSize=13;" value="INTEGER CK(1..5) | NUMERIC(4,2) — sem FLOAT" vertex="1">
-                    <mxGeometry height="30" width="480" x="140" as="geometry"/>
-                </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
