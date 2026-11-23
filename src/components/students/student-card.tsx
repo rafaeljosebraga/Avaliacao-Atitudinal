@@ -21,7 +21,7 @@ const STATUS_LABELS: Record<Student["status"], string> = {
 // Rótulos legíveis para o status de acompanhamento pedagógico
 const FOLLOW_UP_LABELS: Record<Student["followUpStatus"], string> = {
   stable: "Estável",
-  in_progress: "Em andamento",
+  in_evolution: "Em evolução",
   attention: "Atenção",
   critical: "Crítico",
 };
@@ -91,7 +91,7 @@ export function StudentCard({
               className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${
                 student.followUpStatus === "stable"
                   ? "bg-emerald-100 text-emerald-800"
-                  : student.followUpStatus === "in_progress"
+                  : student.followUpStatus === "in_evolution"
                   ? "bg-blue-100 text-blue-800"
                   : student.followUpStatus === "attention"
                   ? "bg-yellow-100 text-yellow-800"

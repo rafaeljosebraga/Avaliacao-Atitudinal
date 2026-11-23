@@ -10,13 +10,13 @@ export type ActionResult<T> =
     };
 
 export type StudentStatus = 'active' | 'inactive' | 'transferred';
-export type StudentFollowUpStatus = 'stable' | 'in_progress' | 'attention' | 'critical';
-export type ClassSegment = 'elementary_1' | 'elementary_2' | 'high_school';
+export type StudentFollowUpStatus = 'stable' | 'in_evolution' | 'attention' | 'critical';
+export type ClassSegment = 'fundamental_1' | 'fundamental_2' | 'medio';
 export type AttitudinalAssessmentStatus = 'draft' | 'published' | 'finalized';
-export type EarlyAlertLevel = 'low' | 'attention' | 'critical';
-export type FormativeReportStatus = 'draft' | 'sent' | 'reviewed';
-export type SelfAssessmentStatus = 'draft' | 'active' | 'closed';
-export type ObservationType = 'positive' | 'attention' | 'neutral';
+export type EarlyAlertLevel = 'critical' | 'attention';
+export type FormativeReportStatus = 'pending' | 'draft' | 'sent';
+export type SelfAssessmentStatus = 'draft' | 'in_progress' | 'completed';
+export type ObservationType = 'positive' | 'neutral' | 'a_desenvolver';
 
 export type Class = {
   id: string;
