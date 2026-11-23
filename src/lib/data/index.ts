@@ -17,6 +17,5 @@ export async function listStudents(): Promise<Student[]> {
 // Busca um estudante por id (null se não encontrado)
 export async function getStudent(id: string): Promise<Student | null> {
   await delay(500); // latência
-  const student = MOCK_STUDENTS.find((item) => item.id === id);
-  return student ? { ...student } : null;
+  return MOCK_STUDENTS.find((student) => student.id === id) ?? null;
 }
