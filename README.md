@@ -6,7 +6,7 @@ Modelo de domínio e interface mock para acompanhamento atitudinal de estudantes
 
 - Andre Felipe
 - Joaokss
-- Rafael Coelho
+- Pedro Henrique Braga
 - Rafael José
 
 ## Tecnologias e requisitos
