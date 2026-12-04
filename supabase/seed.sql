@@ -1,0 +1,16 @@
+insert into public.students (id, class_id, name, registration, status, follow_up_status, created_at, updated_at) values
+  ('70356564-a5e2-45a4-a211-7f4adc458666', '1afaa390-cc68-494c-a69c-04b3d1e05fb2', 'Ana Beatriz Ferraz', '2026-0001', 'active', 'stable', '2026-01-15T08:00:00Z', '2026-02-10T14:30:00Z'),
+  ('2b8c64a1-23bf-4090-9303-a5f361b0b248', '779e84ba-0972-4325-a510-558a3ebc8179', 'Marina Santos', '2026-0002', 'active', 'critical', '2026-01-15T08:05:00Z', '2026-02-18T09:14:00Z'),
+  ('285cd3e2-f701-470b-abf1-adebfa0a7170', '779e84ba-0972-4325-a510-558a3ebc8179', 'Paulo Henrique Costa', '2026-0003', 'active', 'critical', '2026-01-15T08:10:00Z', '2026-02-18T08:42:00Z'),
+  ('5e6bb0c5-84e3-4ce9-9400-6d2f594a34d2', '5090f6be-d09b-43b2-85a2-1a4b9180830d', 'Gabriel Pereira', '2026-0004', 'active', 'critical', '2026-01-15T08:15:00Z', '2026-02-17T16:30:00Z'),
+  ('5927f6fc-9178-4b05-ba2c-30e7c09348c6', '5090f6be-d09b-43b2-85a2-1a4b9180830d', 'João Lima', '2026-0005', 'active', 'attention', '2026-01-15T08:20:00Z', '2026-02-18T07:55:00Z'),
+  ('640bfda0-80d4-49c4-b00d-ffdc70167119', '5090f6be-d09b-43b2-85a2-1a4b9180830d', 'André Ribeiro', '2026-0006', 'active', 'in_evolution', '2026-01-15T08:25:00Z', '2026-02-12T11:20:00Z'),
+  ('224f3565-35a8-42ec-b95c-9ab5f5b385cf', '1afaa390-cc68-494c-a69c-04b3d1e05fb2', 'Beatriz Lima', '2026-0007', 'active', 'stable', '2026-01-15T08:30:00Z', '2026-02-05T10:00:00Z'),
+  ('2ad4114c-9a17-4757-a675-0646cbe5936d', '1afaa390-cc68-494c-a69c-04b3d1e05fb2', 'Carlos Eduardo Souza', '2026-0008', 'active', 'attention', '2026-01-15T08:35:00Z', '2026-02-14T15:45:00Z'),
+  ('b216d5bf-6ab5-45a3-aae9-1bfa65e0d11c', '779e84ba-0972-4325-a510-558a3ebc8179', 'Daniela Oliveira', '2026-0009', 'active', 'in_evolution', '2026-01-15T08:40:00Z', '2026-02-11T13:10:00Z'),
+  ('df953523-1559-415e-80bd-d249a1fd36a4', '779e84ba-0972-4325-a510-558a3ebc8179', 'Enzo Silveira', '2026-0010', 'transferred', 'stable', '2026-01-15T08:45:00Z', '2026-02-01T16:00:00Z'),
+  ('701f25d4-c33d-440b-84a7-4ff6c533be2c', '5090f6be-d09b-43b2-85a2-1a4b9180830d', 'Fernanda Montenegro Alves', '2026-0011', 'active', 'stable', '2026-01-15T08:50:00Z', '2026-02-08T09:30:00Z'),
+  ('9c83625f-8595-48a1-ab9d-f1833879760d', '1afaa390-cc68-494c-a69c-04b3d1e05fb2', 'Gustavo Henrique Lima', '2026-0012', 'inactive', 'attention', '2026-01-15T08:55:00Z', '2026-01-28T14:00:00Z'),
+  ('99b6f529-6181-4401-abee-711bdb656823', '779e84ba-0972-4325-a510-558a3ebc8179', 'Helena Rocha', '2026-0013', 'active', 'stable', '2026-01-15T09:00:00Z', '2026-02-16T11:40:00Z'),
+  ('56e5eb5e-75ad-4bd0-ae0d-f109f50cad45', '5090f6be-d09b-43b2-85a2-1a4b9180830d', 'Igor Carvalho', '2026-0014', 'transferred', 'attention', '2026-01-15T09:05:00Z', '2026-02-03T17:15:00Z'),
+  ('6e25f5c9-142d-4c26-b12f-9234ad1c0dc5', '1afaa390-cc68-494c-a69c-04b3d1e05fb2', 'Juliana Mendes', '2026-0015', 'active', 'in_evolution', '2026-01-15T09:10:00Z', '2026-02-15T10:25:00Z');
