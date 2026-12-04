@@ -1,21 +1,32 @@
-// Funções de leitura da camada mock.
+import type { Student, StudentFollowUpStatus, StudentStatus } from "@/types/domain";
+import { createClient } from "@/lib/supabase/server";
+import type { Database } from "@/types/database.types";
 
-import type { Student } from "../../types/domain";
-import { MOCK_STUDENTS } from "./students";
+type StudentRow = Database["public"]["Tables"]["students"]["Row"];
 
-// Simula um atraso de rede
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function toStudent(row: StudentRow): Student {
+  return {
+    id: row.id,
+    classId: row.class_id,
+    name: row.name,
+    registration: row.registration,
+    status: row.status as StudentStatus,
+    followUpStatus: row.follow_up_status as StudentFollowUpStatus,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
 }
 
-// Lista todos os estudantes
 export async function listStudents(): Promise<Student[]> {
-  await delay(600); // latência
-  return [...MOCK_STUDENTS];
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("students").select("*").order("name");
+  if (error) throw new Error(`Não foi possível listar estudantes: ${error.message}`);
+  return data.map(toStudent);
 }
 
-// Busca um estudante por id (null se não encontrado)
 export async function getStudent(id: string): Promise<Student | null> {
-  await delay(500); // latência
-  return MOCK_STUDENTS.find((student) => student.id === id) ?? null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("students").select("*").eq("id", id).maybeSingle();
+  if (error) throw new Error(`Não foi possível carregar o estudante: ${error.message}`);
+  return data ? toStudent(data) : null;
 }
