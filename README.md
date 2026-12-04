@@ -1,6 +1,6 @@
 # Sistema de Avaliação Atitudinal
 
-Modelo de domínio e interface mock para acompanhamento atitudinal de estudantes. O recorte desta etapa combina avaliações por dimensões atitudinais, observações docentes, alertas e intervenções pedagógicas, mantendo o estudante como entidade central.
+Aplicação Next.js para consulta de estudantes e acompanhamento atitudinal. O Marco 2 adiciona persistência local em PostgreSQL via Supabase, leitura no servidor, rotas de detalhe e uma interface responsiva preparada para futura publicação na Vercel.
 
 ## Integrantes
 
@@ -9,92 +9,96 @@ Modelo de domínio e interface mock para acompanhamento atitudinal de estudantes
 - Pedro Henrique Braga
 - Rafael José
 
-## Tecnologias e requisitos
+## Stack
 
-- Node.js 20.9 ou superior
-- npm 10 ou superior
-- Next.js 16
-- React 19
-- TypeScript 5.9
+- Node.js 20.9 ou superior (a Vercel será configurada com a versão compatível do projeto)
+- Next.js 16, React 19 e TypeScript 5.9
+- Tailwind CSS 4, CVA, clsx e tailwind-merge
+- Supabase local, PostgreSQL e Docker
 
-Os dados desta etapa são fictícios e ficam em memória. Não há conexão com banco de dados nem uso de dados reais de estudantes.
+## Pré-requisitos
 
-## Execução
+Node.js, npm, Docker em execução e a Supabase CLI instalada pelo projeto. Uma conta Supabase e uma conta Vercel serão necessárias somente na etapa de publicação remota.
+
+## Execução local
 
 ```bash
 npm install
+cp .env.example .env.local
+npm run db:start
+npm run db:reset
+npm run types
 npm run dev
 ```
 
-Acesse [http://localhost:3000](http://localhost:3000). A rota `/` redireciona para `/lab/students`, que também pode ser acessada diretamente.
+Acesse [http://localhost:3000](http://localhost:3000). A raiz redireciona para `/students`.
 
 Comandos de verificação:
 
 ```bash
-npx tsc --noEmit
 npm run lint
+npx tsc --noEmit
 npm run build
 ```
 
-## Estrutura produzida
+## Variáveis de ambiente
 
-```text
-public/
-├── uml.png                         # Diagrama de classes exportado
-├── der.png                         # Diagrama entidade-relacionamento exportado
-├── diagrama-de-classes.drawio      # Fonte editável do UML
-└── diagrama-der.drawio             # Fonte editável do DER
-src/
-├── app/
-│   ├── layout.tsx                  # Layout e metadados globais
-│   ├── page.tsx                    # Entrada que encaminha para a listagem
-│   └── lab/students/page.tsx       # Página mock de estudantes
-├── components/students/
-│   └── student-card.tsx            # Componente de apresentação do estudante
-├── lib/data/
-│   ├── students.ts                 # Dados fictícios somente para leitura
-│   └── index.ts                    # Consultas mock com latência simulada
-└── types/domain.ts                 # Tipos e contratos do domínio
+O arquivo `.env.example` contém as variáveis necessárias para o cliente Supabase:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
 ```
 
-## Artefatos
+Os valores reais devem ficar somente em `.env.local` ou na configuração de ambiente da Vercel. Nenhuma chave real deve ser versionada.
 
-### 1. Diagrama de classes
+## Banco de dados
 
-O UML modela o estudante, sua turma, professores, dimensões atitudinais e o registro de avaliação, além dos conceitos de acompanhamento que serão usados nas etapas seguintes. As associações possuem cardinalidades nos dois lados e o diagrama permanece independente de PostgreSQL, Next.js ou TypeScript.
+O schema está em `supabase/migrations/` e o seed em `supabase/seed.sql`. `npm run db:reset` recria o banco local, aplica a migração e insere os 15 estudantes fictícios.
+
+A tabela `students` usa UUID, matrícula única, nome obrigatório, status cadastral, status de acompanhamento e timestamps. Os `CHECK` evitam estados inválidos. `class_id` é mantido para compatibilidade com o domínio atual, mas a tabela de classes ficará para um marco futuro. RLS ainda não está habilitado porque este marco valida somente a cadeia pública de leitura.
+
+## Estrutura principal
+
+```text
+public/                              # Diagramas UML e DER exportados
+supabase/config.toml                 # Configuração do Supabase local
+supabase/migrations/                 # Schema versionado
+supabase/seed.sql                    # Dados fictícios de demonstração
+src/app/layout.tsx                   # Layout raiz, tema e anti-FOUC
+src/app/students/                    # Listagem, estados e layout de estudantes
+src/app/students/[studentId]/        # Detalhe dinâmico do estudante
+src/components/ui/                  # Button, TextField e utilitários visuais
+src/components/theme/               # Provider e alternância de tema
+src/components/students/            # Cards e filtro de estudantes
+src/lib/data/                        # Consultas tipadas ao Supabase
+src/lib/supabase/                    # Clientes browser e server
+src/types/domain.ts                  # Tipos do domínio
+src/types/database.types.ts          # Tipos derivados do schema
+```
+
+## Visualização e acessibilidade
+
+A interface usa tokens no `globals.css`, variantes tipadas com CVA, foco visível, responsividade para mobile/tablet/desktop e tema claro/escuro usando `data-theme`. O script anti-FOUC aplica a preferência salva antes da renderização visual.
+
+## Deploy futuro
+
+O deploy ainda não foi executado neste marco. Quando o projeto remoto estiver disponível:
+
+1. Configure `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` no Supabase remoto e na Vercel.
+2. Execute `npx supabase link --project-ref <ref>`.
+3. Execute `npx supabase db push` para aplicar as migrações remotas.
+4. Execute o seed de demonstração no SQL Editor remoto, se necessário.
+5. Faça o deploy da branch principal na Vercel.
+
+URL pública: pendente de publicação.
+
+## Limitações conhecidas
+
+Os dados são fictícios e o sistema é exclusivamente de leitura. Este marco ainda não possui autenticação, autorização, RLS, mutações ou avaliações persistidas. A ausência de RLS é intencional e deverá ser corrigida no marco de autenticação.
+
+## Diagramas
 
 ![Diagrama de classes](public/uml.png)
 
-### 2. Diagrama entidade-relacionamento
-
-O DER traduz as entidades do domínio para tabelas PostgreSQL. As tabelas usam UUID como chave primária, `TIMESTAMPTZ` para instantes, `created_at` em todas as entidades e `updated_at` nas entidades mutáveis. As chaves estrangeiras, restrições `CHECK`, unicidades e índices documentam as decisões de persistência, incluindo tabelas associativas para relações muitos-para-muitos.
-
 ![Diagrama entidade-relacionamento](public/der.png)
-
-### 3. Tipos do domínio
-
-`src/types/domain.ts` é a fonte de verdade da aplicação. As entidades do UML têm tipos correspondentes, os estados são uniões de literais, os timestamps são strings ISO 8601 e `ActionResult<T>` define o contrato esperado para futuras Server Actions. O tipo `Student` relaciona o estudante à turma por `classId` e contempla status cadastral e status de acompanhamento.
-
-### 4. Dados mock
-
-`MOCK_STUDENTS` contém 15 estudantes fictícios, com UUIDs, matrículas plausíveis, datas ISO 8601 e os status `active`, `inactive` e `transferred`. O array é `readonly`, impedindo mutações acidentais durante a construção da interface.
-
-### 5. Consultas mock
-
-`listStudents` retorna uma cópia da lista após atraso simulado de 600 ms. `getStudent` aguarda 500 ms, retorna uma cópia do estudante encontrado ou `null` quando o ID não existe. A cópia defensiva mantém a fonte mock imutável e prepara a mesma assinatura para uma futura implementação com Supabase.
-
-### 6. `StudentCard`
-
-O componente recebe um `Student` por props, sem buscar dados nem gerenciar estado. Usa `article`, `header` e `dl`, apresenta nome, matrícula e status legível e inclui rótulos acessíveis. A ação opcional de detalhes só é renderizada quando fornecida pelo componente pai.
-
-### 7. `StudentsPage`
-
-A página dispara `listStudents` na montagem, usando `useEffect` e uma flag de cancelamento no cleanup. Os estados de carregamento, erro, lista vazia, nenhum resultado de busca e sucesso possuem mensagens próprias; mensagens informativas usam `role="status"`, erros usam `role="alert"` e cada card usa `student.id` como chave estável.
-
-## Limitações e próximas etapas
-
-Esta entrega cobre o modelo, a camada mock e a primeira tela de listagem. Ainda ficam para etapas posteriores a persistência PostgreSQL/Supabase, autenticação, autorização e RLS, Server Actions, formulários, validação, testes automatizados e deploy. A página usa temporariamente `useEffect`; quando a busca migrar para Server Component, essa parte poderá ser substituída por carregamento no servidor.
-
-## Estado da validação
-
-Antes da entrega, instalar as dependências e executar os três comandos de verificação acima. Também devem ser conferidos manualmente os estados de carregamento, erro, vazio e sucesso na rota `/lab/students`, além da legibilidade dos dois diagramas PNG.
