@@ -59,10 +59,10 @@ export function StudentCard({
             <span
               className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${
                 student.status === "active"
-                  ? "bg-emerald-100 text-emerald-800"
+                  ? "bg-badge-success-bg text-badge-success-fg"
                   : student.status === "inactive"
-                  ? "bg-gray-100 text-gray-800"
-                  : "bg-amber-100 text-amber-800"
+                  ? "bg-badge-neutral-bg text-badge-neutral-fg"
+                  : "bg-badge-warning-bg text-badge-warning-fg"
               }`}
               aria-label={`Status: ${statusLabel}`}
             >
@@ -77,12 +77,12 @@ export function StudentCard({
             <span
               className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${
                 student.followUpStatus === "stable"
-                  ? "bg-emerald-100 text-emerald-800"
+                  ? "bg-badge-success-bg text-badge-success-fg"
                   : student.followUpStatus === "in_evolution"
-                  ? "bg-blue-100 text-blue-800"
+                  ? "bg-badge-info-bg text-badge-info-fg"
                   : student.followUpStatus === "attention"
-                  ? "bg-yellow-100 text-yellow-800"
-                  : "bg-red-100 text-red-800"
+                  ? "bg-badge-warning-bg text-badge-warning-fg"
+                  : "bg-badge-danger-bg text-badge-danger-fg"
               }`}
               aria-label={`Acompanhamento: ${followUpLabel}`}
             >
