@@ -1,5 +1,5 @@
-import StudentsPage from "./lab/students/page";
+import { redirect } from "next/navigation";
 
-export default function RootPage(): React.JSX.Element {
-  return <StudentsPage />;
+export default function RootPage(): never {
+  redirect("/students");
 }
